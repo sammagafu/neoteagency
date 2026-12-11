@@ -192,7 +192,48 @@ const initWatchReel = () => {
     syncLabel();
 };
 
+const initSiteLoader = () => {
+    const loader = document.querySelector('[data-site-loader]');
+    if (!loader) return;
+
+    const finish = () => {
+        loader.classList.add('is-done');
+        window.setTimeout(() => loader.remove(), 600);
+        try {
+            sessionStorage.setItem('neotelabs-loader-seen', '1');
+        } catch (_) {
+            /* ignore */
+        }
+    };
+
+    let alreadySeen = false;
+    try {
+        alreadySeen = sessionStorage.getItem('neotelabs-loader-seen') === '1';
+    } catch (_) {
+        alreadySeen = false;
+    }
+
+    if (alreadySeen || prefersReducedMotion()) {
+        finish();
+        return;
+    }
+
+    const minMs = 1100;
+    const started = performance.now();
+    const dismiss = () => {
+        const wait = Math.max(0, minMs - (performance.now() - started));
+        window.setTimeout(finish, wait);
+    };
+
+    if (document.readyState === 'complete') {
+        dismiss();
+    } else {
+        window.addEventListener('load', dismiss, { once: true });
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+    initSiteLoader();
     initWow();
     initReveal();
     initParallax();

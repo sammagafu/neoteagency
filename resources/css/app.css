@@ -463,5 +463,100 @@
         .hero-video {
             animation: none;
         }
+
+        .site-loader__bar-fill {
+            animation: none !important;
+            width: 100%;
+        }
+
+        .site-loader__mark,
+        .site-loader__word {
+            animation: none !important;
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+
+/* Site loading screen — brand-led, once per session */
+html.loader-skip .site-loader {
+    display: none !important;
+}
+
+.site-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(120% 80% at 50% 20%, rgba(232, 88, 36, 0.12), transparent 55%),
+        #0c0c0c;
+    color: #f7f7f5;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.site-loader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.site-loader__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.site-loader__mark {
+    height: 2rem;
+    width: auto;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: loader-rise 0.7s ease forwards 0.05s;
+}
+
+.site-loader__word {
+    margin: 0;
+    font-family: 'Ample Soft Pro', ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: loader-rise 0.75s ease forwards 0.18s;
+}
+
+.site-loader__bar {
+    margin-top: 0.75rem;
+    width: min(12rem, 42vw);
+    height: 1px;
+    overflow: hidden;
+    background: rgba(247, 247, 245, 0.18);
+}
+
+.site-loader__bar-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #e85824;
+    animation: loader-bar 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.25s;
+}
+
+@keyframes loader-rise {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes loader-bar {
+    to {
+        width: 100%;
     }
 }
