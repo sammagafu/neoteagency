@@ -5,8 +5,8 @@
                 <p class="display-md max-w-3xl text-balance">
                     We collaborate with ambitious brands and people.
                 </p>
-                <a href="{{ route('contact') }}" class="mt-10 inline-block text-sm font-medium uppercase tracking-[0.18em] text-paper/70 underline underline-offset-8 transition hover:text-paper">
-                    Let’s build
+                <a href="mailto:{{ $site['email'] ?? 'info@neotelabs.co.tz' }}" class="mt-10 inline-block text-sm font-medium uppercase tracking-[0.18em] text-paper/70 underline underline-offset-8 transition hover:text-paper">
+                    {{ $site['email'] ?? 'info@neotelabs.co.tz' }}
                 </a>
             </div>
             <div class="grid gap-10 sm:grid-cols-2 lg:col-span-5">

@@ -150,7 +150,6 @@ const initHeroVideo = () => {
             const attempt = video.play();
             if (attempt && typeof attempt.catch === 'function') {
                 attempt.catch(() => {
-                    // Retry once on first user gesture if autoplay is blocked
                     const resume = () => {
                         video.play().catch(() => {});
                         window.removeEventListener('pointerdown', resume);
@@ -167,11 +166,36 @@ const initHeroVideo = () => {
     });
 };
 
+const initWatchReel = () => {
+    const button = document.querySelector('[data-watch-reel]');
+    const hero = document.querySelector('[data-reel-hero]');
+    const video = hero?.querySelector('video.hero-video');
+    if (!button || !hero || !video) return;
+
+    button.addEventListener('click', () => {
+        hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        video.muted = false;
+        video.currentTime = 0;
+        const attempt = video.play();
+        if (attempt && typeof attempt.catch === 'function') {
+            attempt.catch(() => {
+                video.muted = true;
+                video.play().catch(() => {});
+            });
+        }
+        button.textContent = video.muted ? 'Watch Reel' : 'Playing Reel';
+        window.setTimeout(() => {
+            if (button.textContent === 'Playing Reel') button.textContent = 'Watch Reel';
+        }, 2400);
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     initWow();
     initReveal();
     initParallax();
     initNav();
     initHeroVideo();
+    initWatchReel();
     initQuillEditors();
 });
