@@ -22,6 +22,7 @@
     },
     "dependencies": {
         "animate.css": "^4.1.1",
-        "axios": "^1.21.1"
+        "axios": "^1.21.1",
+        "quill": "^2.0.3"
     }
 }

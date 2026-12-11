@@ -277,6 +277,34 @@
         @apply block text-sm font-medium text-ink;
     }
 
+    .quill-host {
+        @apply mt-1 overflow-hidden rounded-xl border border-ink/10 bg-white;
+    }
+
+    .quill-host .ql-toolbar.ql-snow {
+        border: 0;
+        border-bottom: 1px solid rgba(10, 10, 10, 0.1);
+        background: #fafaf8;
+    }
+
+    .quill-host .ql-container.ql-snow {
+        border: 0;
+        font-family: 'Ample Soft Pro', sans-serif;
+        font-size: 1rem;
+        min-height: 16rem;
+    }
+
+    .quill-host .ql-editor {
+        min-height: 16rem;
+        line-height: 1.618;
+    }
+
+    .quill-host .ql-editor.ql-blank::before {
+        color: #6f6f6c;
+        font-style: normal;
+    }
+
+
     .admin-card {
         @apply rounded-2xl border border-ink/10 bg-white p-5 shadow-sm;
     }

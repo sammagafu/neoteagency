@@ -58,10 +58,14 @@
                 @endforeach
             </div>
         </div>
-        <div>
-            <label class="admin-label" for="content">Content (HTML allowed)</label>
-            <textarea id="content" name="content" rows="10" class="admin-input font-mono text-sm">{{ old('content', $project->content) }}</textarea>
-        </div>
+        <x-admin.quill
+            id="content"
+            name="content"
+            label="Content"
+            :value="old('content', $project->content)"
+            placeholder="Tell the story of the engagement…"
+        />
+
         <div>
             <label class="admin-label" for="cover">Cover image</label>
             <input id="cover" name="cover" type="file" accept="image/*" class="admin-input">

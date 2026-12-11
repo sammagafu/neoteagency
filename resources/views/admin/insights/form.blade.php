@@ -17,8 +17,14 @@
             <textarea id="excerpt" name="excerpt" rows="2" class="admin-input">{{ old('excerpt', $insight->excerpt) }}</textarea>
         </div>
         <div>
-            <label class="admin-label" for="content">Content (HTML allowed)</label>
-            <textarea id="content" name="content" rows="10" class="admin-input font-mono text-sm">{{ old('content', $insight->content) }}</textarea>
+            <x-admin.quill
+                id="content"
+                name="content"
+                label="Content"
+                :value="old('content', $insight->content)"
+                placeholder="Write the insight…"
+            />
+
         </div>
         <div>
             <label class="admin-label" for="cover">Cover image</label>

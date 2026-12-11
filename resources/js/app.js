@@ -1,6 +1,7 @@
 import './bootstrap';
 
 import Alpine from 'alpinejs';
+import { initQuillEditors } from './quill-editor';
 
 window.Alpine = Alpine;
 Alpine.start();
@@ -172,4 +173,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initParallax();
     initNav();
     initHeroVideo();
+    initQuillEditors();
 });

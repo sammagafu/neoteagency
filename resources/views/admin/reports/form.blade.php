@@ -38,10 +38,14 @@
             <label class="admin-label" for="subject">Subject (optional)</label>
             <input id="subject" name="subject" value="{{ old('subject') }}" class="admin-input" placeholder="Leave blank to auto-generate">
         </div>
-        <div>
-            <label class="admin-label" for="body">Body HTML (optional)</label>
-            <textarea id="body" name="body" rows="10" class="admin-input font-mono text-sm" placeholder="Leave blank to use progress notes from the project">{{ old('body') }}</textarea>
-        </div>
+        <x-admin.quill
+            id="body"
+            name="body"
+            label="Body (optional)"
+            :value="old('body')"
+            placeholder="Leave blank to use progress notes from the project"
+        />
+
         <label class="inline-flex items-center gap-2 text-sm">
             <input type="checkbox" name="send_now" value="1" checked> Send immediately
         </label>
