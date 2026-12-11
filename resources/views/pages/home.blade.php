@@ -75,8 +75,8 @@
         </div>
     </section>
 
-    <section class="pb-28 lg:pb-36">
-        <div class="flex flex-col gap-10 lg:gap-14">
+    <section class="pb-20 lg:pb-28">
+        <div class="flex flex-col gap-0">
             @foreach ($projects->take(4) as $index => $project)
                 @php
                     $line = $project->headline ?: $project->excerpt;
