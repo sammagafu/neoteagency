@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('content')
-    {{-- Reel hero: brand + Watch Reel — portfolio-first, BASIC-style --}}
+    {{-- Brand-led hero with autoplaying showreel (muted by default) --}}
     <section class="relative min-h-[100svh] overflow-hidden bg-ink text-paper" data-reel-hero>
         <div class="absolute inset-0">
             <video
@@ -10,102 +10,118 @@
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                preload="auto"
                 poster="{{ asset('videos/hero-poster.jpg') }}"
             >
                 <source src="{{ asset('videos/hero-loop.mp4') }}" type="video/mp4">
             </video>
-            <div class="absolute inset-0 bg-ink/25"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/20"></div>
+            <div class="absolute inset-0 bg-ink/20"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-ink/30"></div>
             <div class="grain absolute inset-0"></div>
         </div>
 
-        <div class="site-container relative flex min-h-[100svh] flex-col justify-between pb-10 pt-28 lg:pb-14 lg:pt-32">
-            <div>
-                <p class="wow eyebrow text-paper/60" data-wow-animation="fadeInDown">
-                    {{ $site['site_name'] ?? 'Neotelabs' }}
-                    <span class="text-paper/35"> · Digital Agency</span>
-                </p>
-            </div>
+        <div class="site-container relative flex min-h-[100svh] flex-col justify-end pb-12 pt-28 lg:pb-16 lg:pt-32">
+            <p class="wow font-display text-[clamp(3.5rem,12vw,9.5rem)] font-bold tracking-tight text-paper" data-wow-animation="fadeInUp" style="line-height: 0.9;">
+                {{ $site['site_name'] ?? 'Neotelabs' }}
+            </p>
 
-            <div class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-                <h1 class="wow max-w-4xl display-xl text-paper" data-wow-animation="fadeInUp" data-wow-delay="0.08s" style="line-height: 1.02;">
-                    We bridge
-                    <span class="hero-word hero-word--a">Products</span>
-                    &amp;
-                    <span class="hero-word hero-word--b">Customers</span>
-                </h1>
+            <div class="mt-8 flex flex-col gap-8 lg:mt-10 lg:flex-row lg:items-end lg:justify-between">
+                <div class="max-w-xl">
+                    <h1 class="wow text-xl font-light leading-snug text-paper/85 sm:text-2xl lg:text-[1.65rem]" data-wow-animation="fadeInUp" data-wow-delay="0.08s">
+                        We bridge
+                        <span class="hero-word hero-word--a font-medium">Products</span>
+                        &amp;
+                        <span class="hero-word hero-word--b font-medium">Customers</span>
+                        — from Dar es Salaam to the brands that need to grow.
+                    </h1>
+                </div>
 
-                <button
-                    type="button"
-                    data-watch-reel
-                    class="wow self-start text-left text-sm font-medium uppercase tracking-[0.2em] text-paper underline underline-offset-8 transition hover:text-paper/70 lg:self-end"
-                    data-wow-animation="fadeInUp"
-                    data-wow-delay="0.2s"
-                >
-                    Watch Reel
-                </button>
+                <div class="wow flex flex-wrap items-center gap-x-8 gap-y-4" data-wow-animation="fadeInUp" data-wow-delay="0.16s">
+                    <a href="{{ route('projects.index') }}" class="text-sm font-medium uppercase tracking-[0.18em] text-paper underline underline-offset-8 transition hover:text-paper/70">
+                        Explore work
+                    </a>
+                    <button
+                        type="button"
+                        data-watch-reel
+                        class="text-sm font-medium uppercase tracking-[0.18em] text-paper/55 transition hover:text-paper"
+                    >
+                        Sound on
+                    </button>
+                </div>
             </div>
         </div>
     </section>
 
-    {{-- Mission — one short block --}}
+    {{-- One purpose: studio stance --}}
     <section class="site-container py-24 lg:py-32">
-        <div class="wow max-w-4xl" data-wow-animation="fadeInUp">
-            <h2 class="display-lg text-balance" style="font-size: clamp(1.85rem, 3.5vw, 3.25rem); line-height: 1.2;">
-                {{ $site['hero_subheadline'] ?? 'A digital branding and product studio building experiences that turn ambition into company value.' }}
-            </h2>
+        <div class="wow grid gap-10 lg:grid-cols-12 lg:gap-16" data-wow-animation="fadeInUp">
+            <p class="eyebrow lg:col-span-3">Studio</p>
+            <p class="max-w-3xl text-balance font-display text-[clamp(1.65rem,3vw,2.75rem)] font-bold tracking-tight text-ink lg:col-span-9" style="line-height: 1.2;">
+                {{ $site['hero_subheadline'] ?? 'A digital growth partner turning brand ambition into experiences that convert.' }}
+            </p>
         </div>
     </section>
 
-    {{-- Featured engagements — giant case tiles --}}
-    <section class="site-container pb-8 lg:pb-12">
-        <div class="wow flex items-end justify-between gap-6" data-wow-animation="fadeInUp">
+    {{-- Work: numbered, alternating rhythm — not stacked BASIC clones --}}
+    <section class="pb-8 lg:pb-10">
+        <div class="site-container wow flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-wow-animation="fadeInUp">
             <div>
-                <p class="eyebrow">Featured engagements</p>
-                <h2 class="mt-4 display-md">Selected work</h2>
+                <p class="eyebrow">Work</p>
+                <h2 class="mt-3 display-md">Projects that moved the needle</h2>
             </div>
-            <a href="{{ route('projects.index') }}" class="text-sm font-medium uppercase tracking-[0.16em] text-ink underline underline-offset-8">All work</a>
+            <a href="{{ route('projects.index') }}" class="text-sm font-medium uppercase tracking-[0.16em] text-ink/55 transition hover:text-ink">
+                Full archive →
+            </a>
         </div>
     </section>
 
-    <section class="pb-24 lg:pb-32">
-        <div class="space-y-0">
+    <section class="pb-28 lg:pb-36">
+        <div class="flex flex-col gap-10 lg:gap-14">
             @foreach ($projects->take(4) as $index => $project)
                 @php
                     $line = $project->headline ?: $project->excerpt;
+                    $flip = $index % 2 === 1;
                 @endphp
                 <a
                     href="{{ route('projects.show', $project) }}"
-                    class="wow group relative block overflow-hidden bg-ink text-paper"
+                    class="wow group block"
                     data-wow-animation="fadeInUp"
-                    data-wow-delay="{{ number_format(0.05 * min($index, 3), 2) }}s"
+                    data-wow-delay="{{ number_format(0.04 * min($index, 3), 2) }}s"
                 >
-                    <div class="relative min-h-[70vh] lg:min-h-[85vh]">
+                    @php
+                        $tileH = $index === 0 ? 'min-h-[72vh] lg:min-h-[88vh]' : 'min-h-[56vh] lg:min-h-[68vh]';
+                    @endphp
+                    <div class="relative overflow-hidden bg-ink text-paper {{ $tileH }}">
                         <img
                             src="{{ $project->coverUrl() }}"
                             alt="{{ $project->title }}"
-                            class="absolute inset-0 h-full w-full object-cover transition duration-[1.2s] ease-agency group-hover:scale-[1.03]"
+                            class="absolute inset-0 h-full w-full object-cover transition duration-[1.15s] ease-agency group-hover:scale-[1.035]"
                             loading="{{ $index === 0 ? 'eager' : 'lazy' }}"
                         >
-                        <div class="absolute inset-0 bg-ink/35 transition group-hover:bg-ink/45"></div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent"></div>
+                        <div class="absolute inset-0 bg-ink/30 transition group-hover:bg-ink/40"></div>
+                        <div class="absolute inset-0 {{ $flip ? 'bg-gradient-to-l' : 'bg-gradient-to-r' }} from-ink/80 via-ink/25 to-transparent"></div>
 
-                        <div class="site-container relative flex min-h-[70vh] flex-col justify-end pb-12 pt-24 lg:min-h-[85vh] lg:pb-16">
-                            <p class="text-sm uppercase tracking-[0.2em] text-paper/65">
-                                {{ $project->client ?: ($project->categories->pluck('name')->first() ?: 'Project') }}
+                        <div class="site-container relative flex {{ $tileH }} flex-col justify-between py-10 lg:py-14 {{ $flip ? 'items-end text-right' : '' }}">
+                            <p class="font-display text-5xl font-bold tabular-nums text-paper/25 sm:text-6xl lg:text-7xl">
+                                {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
                             </p>
-                            <h3 class="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl" style="line-height: 1.08;">
-                                {{ $project->title }}
-                            </h3>
-                            @if ($line)
-                                <p class="mt-5 max-w-2xl text-base font-light leading-relaxed text-paper/75 sm:text-lg">
-                                    {{ \Illuminate\Support\Str::limit($line, 140) }}
+
+                            <div class="max-w-2xl {{ $flip ? 'ml-auto' : '' }}">
+                                <p class="text-xs uppercase tracking-[0.22em] text-paper/60">
+                                    {{ $project->client ?: ($project->categories->pluck('name')->first() ?: 'Project') }}
                                 </p>
-                            @endif
-                            <span class="mt-8 inline-block text-sm uppercase tracking-[0.18em] text-paper/55 underline underline-offset-8 transition group-hover:text-paper">
-                                View case
-                            </span>
+                                <h3 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl" style="line-height: 1.08;">
+                                    {{ $project->title }}
+                                </h3>
+                                @if ($line)
+                                    <p class="mt-4 text-base font-light leading-relaxed text-paper/70 sm:text-lg">
+                                        {{ \Illuminate\Support\Str::limit($line, 120) }}
+                                    </p>
+                                @endif
+                                <span class="mt-7 inline-block text-sm uppercase tracking-[0.16em] text-accent transition group-hover:text-paper">
+                                    Open project
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </a>

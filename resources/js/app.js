@@ -172,22 +172,24 @@ const initWatchReel = () => {
     const video = hero?.querySelector('video.hero-video');
     if (!button || !hero || !video) return;
 
+    const syncLabel = () => {
+        button.textContent = video.muted ? 'Sound on' : 'Sound off';
+    };
+
     button.addEventListener('click', () => {
-        hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        video.muted = false;
-        video.currentTime = 0;
+        video.muted = !video.muted;
         const attempt = video.play();
         if (attempt && typeof attempt.catch === 'function') {
             attempt.catch(() => {
                 video.muted = true;
                 video.play().catch(() => {});
+                syncLabel();
             });
         }
-        button.textContent = video.muted ? 'Watch Reel' : 'Playing Reel';
-        window.setTimeout(() => {
-            if (button.textContent === 'Playing Reel') button.textContent = 'Watch Reel';
-        }, 2400);
+        syncLabel();
     });
+
+    syncLabel();
 };
 
 document.addEventListener('DOMContentLoaded', () => {
