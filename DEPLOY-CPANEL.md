@@ -4,6 +4,28 @@ Laravel + Tailwind site for shared **cPanel** hosting (PHP **8.2+**, MySQL).
 
 ---
 
+## Auto-deploy from GitHub (preferred)
+
+After the app exists on the server with a working `.env`, deploys are:
+
+1. Repo secrets: `CPANEL_SSH_KEY`, `CPANEL_HOST`, `CPANEL_USER` (optional `CPANEL_PORT`, `CPANEL_PATH`, `CPANEL_PHP`)
+2. Push to **`main`** — or **Actions → Deploy to cPanel → Run workflow**
+3. Watch the green tick in Actions (~2–4 minutes)
+4. Server log: `tail -20 ~/logs/deploy-neoteagency.log`
+
+The workflow never replaces `.env` or files under `storage/app/public` (uploads).
+
+If work is on `cursor/...`, merge into `main` then push:
+
+```bash
+git checkout main
+git pull
+git merge cursor/laravel-tailwind-agency-df84
+git push origin main
+```
+
+---
+
 ## Ready-made upload package
 
 From the project root (on a machine with PHP, Composer, and Node):

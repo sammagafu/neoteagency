@@ -1,0 +1,121 @@
+name: Deploy to cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cpanel-neoteagency
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql, bcmath, gd, zip, curl, fileinfo, tokenizer
+          coverage: none
+          tools: composer:v2
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install PHP dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      - name: Build frontend assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Start SSH agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.CPANEL_SSH_KEY }}
+
+      - name: Trust cPanel host key
+        env:
+          HOST: ${{ secrets.CPANEL_HOST }}
+          PORT: ${{ secrets.CPANEL_PORT }}
+        run: |
+          if [ -z "$HOST" ]; then
+            echo "Missing repo secret CPANEL_HOST"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          PORT="${PORT:-22}"
+          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts
+
+      - name: Sync code to cPanel (preserve .env and uploads)
+        env:
+          HOST: ${{ secrets.CPANEL_HOST }}
+          USER: ${{ secrets.CPANEL_USER }}
+          PORT: ${{ secrets.CPANEL_PORT }}
+          DEST: ${{ secrets.CPANEL_PATH }}
+        run: |
+          if [ -z "$USER" ]; then
+            echo "Missing repo secret CPANEL_USER"
+            exit 1
+          fi
+          PORT="${PORT:-22}"
+          DEST="${DEST:-neoteagency}"
+          rsync -az --delete \
+            -e "ssh -p ${PORT} -o StrictHostKeyChecking=yes" \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude '.cursor/' \
+            --exclude 'node_modules/' \
+            --exclude 'tests/' \
+            --exclude 'dist/' \
+            --exclude '.env' \
+            --exclude '.env.backup' \
+            --exclude '.env.production' \
+            --exclude 'storage/app/public/' \
+            --exclude 'storage/logs/' \
+            --exclude 'storage/framework/cache/data/' \
+            --exclude 'storage/framework/sessions/' \
+            --exclude 'storage/framework/views/' \
+            --exclude 'public/storage' \
+            ./ "${USER}@${HOST}:${DEST}/"
+
+      - name: Run migrations and caches on server
+        env:
+          HOST: ${{ secrets.CPANEL_HOST }}
+          USER: ${{ secrets.CPANEL_USER }}
+          PORT: ${{ secrets.CPANEL_PORT }}
+          DEST: ${{ secrets.CPANEL_PATH }}
+          PHP_BIN: ${{ secrets.CPANEL_PHP }}
+          SHA: ${{ github.sha }}
+        run: |
+          PORT="${PORT:-22}"
+          DEST="${DEST:-neoteagency}"
+          PHP_BIN="${PHP_BIN:-php}"
+          ssh -p "$PORT" -o StrictHostKeyChecking=yes "${USER}@${HOST}" \
+            DEST="$DEST" PHP_BIN="$PHP_BIN" SHA="$SHA" \
+            'bash -s' <<'REMOTE'
+          set -euo pipefail
+          cd "$DEST"
+          mkdir -p "$HOME/logs"
+          LOG="$HOME/logs/deploy-neoteagency.log"
+          {
+            echo "==== $(date -u +%Y-%m-%dT%H:%M:%SZ) start sha=${SHA} ===="
+            "$PHP_BIN" artisan migrate --force
+            "$PHP_BIN" artisan storage:link 2>/dev/null || true
+            "$PHP_BIN" artisan optimize:clear
+            "$PHP_BIN" artisan config:cache
+            "$PHP_BIN" artisan route:cache
+            "$PHP_BIN" artisan view:cache
+            echo "==== $(date -u +%Y-%m-%dT%H:%M:%SZ) ok ===="
+          } >> "$LOG" 2>&1
+          REMOTE

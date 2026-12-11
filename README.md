@@ -46,14 +46,28 @@ Manual send is available from Admin → Reports or the project edit screen.
 
 The public site uses WOW-style scroll animations (Animate.css) and parallax hero layers.
 
+## Deploy to cPanel (GitHub Actions)
+
+Once repo secrets are set, **push to `main`** (or **Actions → Deploy to cPanel → Run workflow**) ships the site over SSH. The workflow builds assets, rsyncs code, runs migrations + caches, and **never overwrites** `.env` or uploaded images.
+
+Required secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Purpose |
+|--------|---------|
+| `CPANEL_SSH_KEY` | Private key for SSH to the cPanel account |
+| `CPANEL_HOST` | SSH hostname |
+| `CPANEL_USER` | cPanel SSH username |
+
+Optional: `CPANEL_PORT` (default `22`), `CPANEL_PATH` (default `neoteagency`), `CPANEL_PHP` (default `php`).
+
+Server log: `tail -20 ~/logs/deploy-neoteagency.log`
+
 ## GitHub Pages (static preview)
 
-Pushing to `master` or `cursor/laravel-tailwind-agency-df84` runs `.github/workflows/pages.yml`, which builds the static marketing shell into `dist/` and deploys it.
+Pushing to `master` or `cursor/laravel-tailwind-agency-df84` runs `.github/workflows/pages.yml` for a static brand preview. Full CMS stays on cPanel.
 
-One-time setup in the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+One-time: **Settings → Pages → Source: GitHub Actions**.
 
-The full Laravel CMS still belongs on cPanel (see below). Pages is the public brand preview only.
+## cPanel (manual)
 
-## cPanel
-
-See [DEPLOY-CPANEL.md](DEPLOY-CPANEL.md) for production deployment steps.
+See [DEPLOY-CPANEL.md](DEPLOY-CPANEL.md) for first-time server setup (document root, `.env`, cron).
