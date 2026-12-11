@@ -38,6 +38,21 @@ jobs:
           npm ci
           npm run build
 
+      - name: Verify deploy secrets
+        env:
+          KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          HOST: ${{ secrets.CPANEL_HOST }}
+          USER: ${{ secrets.CPANEL_USER }}
+        run: |
+          missing=0
+          if [ -z "$KEY" ]; then echo "Missing GitHub Actions secret: CPANEL_SSH_KEY"; missing=1; fi
+          if [ -z "$HOST" ]; then echo "Missing GitHub Actions secret: CPANEL_HOST"; missing=1; fi
+          if [ -z "$USER" ]; then echo "Missing GitHub Actions secret: CPANEL_USER"; missing=1; fi
+          if [ "$missing" -ne 0 ]; then
+            echo "Add them under Settings → Secrets and variables → Actions (server .env alone is not enough)."
+            exit 1
+          fi
+
       - name: Start SSH agent
         uses: webfactory/ssh-agent@v0.9.0
         with:
@@ -48,10 +63,6 @@ jobs:
           HOST: ${{ secrets.CPANEL_HOST }}
           PORT: ${{ secrets.CPANEL_PORT }}
         run: |
-          if [ -z "$HOST" ]; then
-            echo "Missing repo secret CPANEL_HOST"
-            exit 1
-          fi
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
           PORT="${PORT:-22}"

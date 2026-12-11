@@ -48,9 +48,9 @@ The public site uses WOW-style scroll animations (Animate.css) and parallax hero
 
 ## Deploy to cPanel (GitHub Actions)
 
-Once repo secrets are set, **push to `main`** (or **Actions → Deploy to cPanel → Run workflow**) ships the site over SSH. The workflow builds assets, rsyncs code, runs migrations + caches, and **never overwrites** `.env` or uploaded images.
+Once **GitHub Actions** repo secrets are set, **push to `main`** (or **Actions → Deploy to cPanel → Run workflow**) ships the site over SSH. The workflow builds assets, rsyncs code, runs migrations + caches, and **never overwrites** `.env` or uploaded images.
 
-Required secrets (Settings → Secrets and variables → Actions):
+cPanel server secrets / `.env` are separate — Actions also needs these in **Settings → Secrets and variables → Actions**:
 
 | Secret | Purpose |
 |--------|---------|
@@ -62,11 +62,9 @@ Optional: `CPANEL_PORT` (default `22`), `CPANEL_PATH` (default `neoteagency`), `
 
 Server log: `tail -20 ~/logs/deploy-neoteagency.log`
 
-## GitHub Pages (static preview)
+## GitHub Pages (optional)
 
-Pushing to `master` or `cursor/laravel-tailwind-agency-df84` runs `.github/workflows/pages.yml` for a static brand preview. Full CMS stays on cPanel.
-
-One-time: **Settings → Pages → Source: GitHub Actions**.
+`pages.yml` is manual-only (`workflow_dispatch`) until Pages is enabled under **Settings → Pages**.
 
 ## cPanel (manual)
 
