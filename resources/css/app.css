@@ -237,6 +237,62 @@
         color: #6f6f6c;
     }
 
+    .case-study-prose {
+        font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+        line-height: var(--phi);
+        font-weight: 300;
+        color: #1a1a1a;
+    }
+
+    .case-study-prose p + p {
+        margin-top: 1.35em;
+    }
+
+    .case-study-prose h2,
+    .case-study-prose h3 {
+        font-family: 'Ample Soft Pro', sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.12;
+        color: #0a0a0a;
+        margin-top: 2.25em;
+        margin-bottom: 0.65em;
+    }
+
+    .case-study-prose h2 {
+        font-size: clamp(1.85rem, 3.2vw, 3rem);
+    }
+
+    .case-study-prose h3 {
+        font-size: clamp(1.4rem, 2.2vw, 2rem);
+    }
+
+    .case-study-prose ul,
+    .case-study-prose ol {
+        margin: 1.25em 0;
+        padding-left: 1.25em;
+    }
+
+    .case-study-prose li + li {
+        margin-top: 0.45em;
+    }
+
+    .case-study-prose a {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .case-study-prose blockquote {
+        margin: 2em 0;
+        padding-left: 1.25rem;
+        border-left: 2px solid #e23b1c;
+        font-family: 'Ample Soft Pro', sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.35rem, 2.5vw, 2rem);
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+    }
+
     .eyebrow {
         @apply text-xs font-medium uppercase tracking-[0.24em] text-mist sm:text-[0.8125rem];
     }

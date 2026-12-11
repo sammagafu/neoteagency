@@ -40,6 +40,31 @@
             <textarea id="excerpt" name="excerpt" rows="2" class="admin-input">{{ old('excerpt', $project->excerpt) }}</textarea>
         </div>
         <div>
+            <label class="admin-label" for="headline">Case study headline</label>
+            <input id="headline" name="headline" value="{{ old('headline', $project->headline) }}" class="admin-input" placeholder="Helping a brand find its place in culture…">
+            <p class="mt-1 text-xs text-mist">Long subtitle under the title (Basic Agency style).</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+                <label class="admin-label" for="challenge">Challenge</label>
+                <textarea id="challenge" name="challenge" rows="5" class="admin-input">{{ old('challenge', $project->challenge) }}</textarea>
+            </div>
+            <div>
+                <label class="admin-label" for="approach">Approach</label>
+                <textarea id="approach" name="approach" rows="5" class="admin-input">{{ old('approach', $project->approach) }}</textarea>
+            </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+                <label class="admin-label" for="quote">Pull quote</label>
+                <textarea id="quote" name="quote" rows="3" class="admin-input">{{ old('quote', $project->quote) }}</textarea>
+            </div>
+            <div>
+                <label class="admin-label" for="quote_author">Quote author</label>
+                <input id="quote_author" name="quote_author" value="{{ old('quote_author', $project->quote_author) }}" class="admin-input" placeholder="Name, Role">
+            </div>
+        </div>
+        <div>
             <label class="admin-label">Results / metrics</label>
             <p class="mt-1 text-xs text-mist">Shown on the public case study (value + short label).</p>
             <div class="mt-3 space-y-3">
