@@ -44,8 +44,9 @@ for (const file of ['favicon.ico', 'robots.txt']) {
     }
 }
 
+// Relative URLs so GitHub Pages project sites (/neoteagency/) resolve correctly
 const stylesheetLinks = [cssEntry, ...jsCss]
-    .map((file) => `    <link rel="stylesheet" href="/build/${file}">`)
+    .map((file) => `    <link rel="stylesheet" href="./build/${file}">`)
     .join('\n');
 
 const html = `<!DOCTYPE html>
@@ -55,13 +56,13 @@ const html = `<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Neotelabs — We innovate</title>
     <meta name="description" content="A digital growth partner turning brand ambition into experiences that convert.">
-    <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="./images/brand/favicon.svg">
 ${stylesheetLinks}
 </head>
 <body class="min-h-screen bg-paper text-ink">
     <div id="site-loader" class="site-loader" data-site-loader role="status" aria-live="polite" aria-label="Loading Neotelabs">
         <div class="site-loader__inner">
-            <img src="/images/brand/logo.svg" alt="" class="site-loader__mark" width="160" height="36">
+            <img src="./images/brand/logo.svg" alt="" class="site-loader__mark" width="160" height="36">
             <p class="site-loader__word">Neotelabs</p>
             <div class="site-loader__bar" aria-hidden="true"><span class="site-loader__bar-fill"></span></div>
         </div>
@@ -69,8 +70,8 @@ ${stylesheetLinks}
 
     <header class="fixed inset-x-0 top-0 z-50 is-on-dark text-paper">
         <div class="site-container flex h-14 items-center justify-between lg:h-16">
-            <a href="/" aria-current="page">
-                <img src="/images/brand/logo.svg" alt="Neotelabs" class="h-6 w-auto sm:h-7">
+            <a href="./" aria-current="page">
+                <img src="./images/brand/logo.svg" alt="Neotelabs" class="h-6 w-auto sm:h-7">
             </a>
             <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
                 <a class="nav-link text-[12px] font-medium uppercase tracking-[0.14em]" href="#work">Work</a>
@@ -83,8 +84,8 @@ ${stylesheetLinks}
     <main>
         <section class="relative min-h-[100svh] overflow-hidden bg-ink text-paper" data-reel-hero>
             <div class="absolute inset-0">
-                <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="/videos/hero-poster.jpg">
-                    <source src="/videos/hero-loop.mp4" type="video/mp4">
+                <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="./videos/hero-poster.jpg">
+                    <source src="./videos/hero-loop.mp4" type="video/mp4">
                 </video>
                 <div class="absolute inset-0 bg-ink/20"></div>
                 <div class="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-ink/30"></div>
@@ -121,18 +122,18 @@ ${stylesheetLinks}
             <p class="eyebrow">Work</p>
             <h2 class="mt-3 display-md">Projects that moved the needle</h2>
             <p class="mt-6 max-w-2xl text-lg font-light text-ink/70">
-                Case studies, insights, and the full CMS live on the Laravel deployment. This preview highlights the brand experience and motion.
+                Case studies, insights, and the full CMS live on the Laravel / cPanel deployment. This GitHub Pages preview highlights the brand experience and motion.
             </p>
             <div class="mt-12 grid gap-6 sm:grid-cols-2">
                 <article class="overflow-hidden bg-ink text-paper">
-                    <img src="/images/portfolio/work-1.png" alt="Taskly Dashboard" class="aspect-[16/10] w-full object-cover">
+                    <img src="./images/portfolio/work-1.png" alt="Taskly Dashboard" class="aspect-[16/10] w-full object-cover">
                     <div class="p-6">
                         <p class="text-xs uppercase tracking-[0.2em] text-paper/55">Taskly</p>
                         <h3 class="mt-2 font-display text-2xl font-bold">Taskly Dashboard</h3>
                     </div>
                 </article>
                 <article class="overflow-hidden bg-ink text-paper">
-                    <img src="/images/portfolio/work-2.png" alt="Film & Art Festival" class="aspect-[16/10] w-full object-cover">
+                    <img src="./images/portfolio/work-2.png" alt="Film & Art Festival" class="aspect-[16/10] w-full object-cover">
                     <div class="p-6">
                         <p class="text-xs uppercase tracking-[0.2em] text-paper/55">City Arts</p>
                         <h3 class="mt-2 font-display text-2xl font-bold">Film &amp; Art Festival</h3>
@@ -149,7 +150,7 @@ ${stylesheetLinks}
         </section>
     </main>
 
-    <script type="module" src="/build/${jsEntry}"></script>
+    <script type="module" src="./build/${jsEntry}"></script>
 </body>
 </html>
 `;

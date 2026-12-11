@@ -46,6 +46,14 @@ Manual send is available from Admin → Reports or the project edit screen.
 
 The public site uses WOW-style scroll animations (Animate.css) and parallax hero layers.
 
+## GitHub Pages (static preview)
+
+Pushing to `master` or `cursor/laravel-tailwind-agency-df84` runs `.github/workflows/pages.yml`, which builds the static marketing shell into `dist/` and deploys it.
+
+One-time setup in the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+The full Laravel CMS still belongs on cPanel (see below). Pages is the public brand preview only.
+
 ## cPanel
 
 See [DEPLOY-CPANEL.md](DEPLOY-CPANEL.md) for production deployment steps.
