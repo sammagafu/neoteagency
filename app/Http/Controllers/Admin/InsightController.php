@@ -66,7 +66,7 @@ class InsightController extends Controller
             'title' => ['required', 'string', 'max:160'],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'content' => ['nullable', 'string'],
-            'cover' => ['nullable', 'image', 'max:4096'],
+            'cover' => ['nullable', 'image', 'mimes:jpeg,jpg,png,gif,webp', 'max:4096'],
             'is_published' => ['nullable', 'boolean'],
             'published_at' => ['nullable', 'date'],
             'categories' => ['nullable', 'array'],

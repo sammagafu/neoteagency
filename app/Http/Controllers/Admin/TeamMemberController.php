@@ -56,7 +56,7 @@ class TeamMemberController extends Controller
             'name' => ['required', 'string', 'max:120'],
             'role' => ['required', 'string', 'max:120'],
             'bio' => ['nullable', 'string', 'max:1000'],
-            'photo' => ['nullable', 'image', 'max:4096'],
+            'photo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,gif,webp', 'max:4096'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['nullable', 'boolean'],
         ]);

@@ -26,8 +26,8 @@ php artisan serve
 
 - Site: http://127.0.0.1:8000  
 - Admin: http://127.0.0.1:8000/login  
-  - Email: `admin@neotelabs.com`  
-  - Password: `password`
+
+To create the first admin during seed, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before running `php artisan migrate --seed`.
 
 ## What admins can manage
 

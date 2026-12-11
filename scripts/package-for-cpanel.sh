@@ -82,7 +82,7 @@ Neotelabs — cPanel upload package
      chmod -R 775 storage bootstrap/cache
 5. Add cron (every minute):
      * * * * * cd /home/USER/neoteagency && php artisan schedule:run >> /dev/null 2>&1
-6. Login: /login  →  admin@neotelabs.com / password  (change immediately)
+6. Set ADMIN_EMAIL + ADMIN_PASSWORD in .env, seed, then login at /login → /admin
 
 Full guide: DEPLOY-CPANEL.md
 EOF

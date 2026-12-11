@@ -45,6 +45,10 @@
 
                 <form method="POST" action="{{ route('contact.store') }}" class="mt-12 space-y-10">
                     @csrf
+                    <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input id="website" type="text" name="website" value="" tabindex="-1" autocomplete="off">
+                    </div>
                     <div>
                         <label class="admin-label text-base" for="name">01 · What’s your name?</label>
                         <input id="name" name="name" type="text" value="{{ old('name') }}" required class="admin-input rounded-none border-0 border-b border-ink/20 bg-transparent px-0 text-lg shadow-none focus:border-ink focus:ring-0">

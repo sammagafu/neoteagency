@@ -150,13 +150,7 @@ php artisan route:cache
 php artisan view:cache
 ```
 
-Default admin (change immediately):
-
-| Field    | Value                 |
-|----------|-----------------------|
-| URL      | `/login` → `/admin`   |
-| Email    | `admin@neotelabs.com` |
-| Password | `password`            |
+Create the first admin before seeding by setting `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` (use a strong unique password). Then open `/login` → `/admin`.
 
 ---
 

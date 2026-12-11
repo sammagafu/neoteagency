@@ -81,7 +81,7 @@ class ProjectController extends Controller
             'quote' => ['nullable', 'string', 'max:500'],
             'quote_author' => ['nullable', 'string', 'max:160'],
             'content' => ['nullable', 'string'],
-            'cover' => ['nullable', 'image', 'max:4096'],
+            'cover' => ['nullable', 'image', 'mimes:jpeg,jpg,png,gif,webp', 'max:4096'],
             'is_featured' => ['nullable', 'boolean'],
             'is_published' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
